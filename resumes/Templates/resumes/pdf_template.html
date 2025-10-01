@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Custom Styles for PDF */
+        body {
+            background-color: #e8f0f2; /* Soft blue background */
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .resume-card {
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 10px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: #4A90E2;
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #007bff;
+        }
+
+        p, ul {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Remove list bullets and padding */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 8px 0;
+        }
+
+        /* Hide buttons and any unnecessary sections in the PDF */
+        .btn-custom, .text-center, .btn-link {
+            display: none;
+        }
+
+        /* Ensures clean layout without excessive margins */
+        .resume-card section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="resume-card">
+            <!-- Add the title 'Resume' here -->
+            <h1>Resume</h1>
+
+            <!-- Personal Information -->
+            <section>
+                <h2>Personal Information</h2>
+                <ul>
+                    <li><strong>Name:</strong> {{ resume.full_name|default:"No Name Provided" }}</li>
+                    <li><strong>Email:</strong> {{ resume.email|default:"placeholder@example.com" }}</li>
+                    <li><strong>Phone:</strong> {{ resume.phone|default:"000-000-0000" }}</li>
+                </ul>
+            </section>
+
+            <!-- Summary -->
+            <section>
+                <h2>Summary</h2>
+                <p>{{ resume.summary|default:"No summary provided." }}</p>
+            </section>
+
+            <!-- Skills -->
+            <section>
+                <h2>Skills</h2>
+                <ul>
+                    <li>{{ resume.skill1|default:"No skill" }}</li>
+                    <li>{{ resume.skill2|default:"No skill" }}</li>
+                    <li>{{ resume.skill3|default:"No skill" }}</li>
+                    <li>{{ resume.skill4|default:"No skill" }}</li>
+                </ul>
+            </section>
+
+            <!-- Experience -->
+            <section>
+                <h2>Experience</h2>
+                <p><strong>Job Title:</strong> {{ resume.job_title|default:"No Job Title" }}</p>
+                <p><strong>Company:</strong> {{ resume.company|default:"Unknown" }}</p>
+                <p><strong>Duration:</strong> {{ resume.duration|default:"Not provided" }}</p>
+                <p><strong>Responsibilities:</strong> {{ resume.responsibilities|default:"No responsibilities assigned." }}</p>
+            </section>
+
+            <!-- Education -->
+            <section>
+                <h2>Education</h2>
+                <ul>
+                    <li><strong>University:</strong> {{ resume.university|default:"No University" }}</li>
+                    <li><strong>Degree:</strong> {{ resume.degree|default:"Not provided" }}</li>
+                    <li><strong>Year of Graduation:</strong> {{ resume.graduation_year|default:"2020" }}</li>
+                </ul>
+            </section>
+
+            <!-- Projects (if applicable) -->
+            <section>
+                <h2>Projects</h2>
+                <p>{{ resume.projects|default:"No projects provided." }}</p>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

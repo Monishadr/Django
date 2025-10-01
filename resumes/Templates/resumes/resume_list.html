@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume List</title>
+    <link rel="stylesheet" href="{% static 'resumes/styles.css' %}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #E3F2FD;
+            color: #333333;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1E3A8A;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .btn {
+            text-decoration: none;
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn.new-resume {
+            background-color: #42A5F5;
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn.new-resume:hover {
+            background-color: #2196F3;
+        }
+
+        .btn.view-btn {
+            background-color: #64B5F6;
+            color: #ffffff;
+            text-transform: uppercase;
+            width: 120px;
+            text-align: center;
+        }
+
+        .btn.view-btn:hover {
+            background-color: #1E88E5;
+        }
+
+        .btn.edit-btn {
+            background-color: #90CAF9;
+            color: #ffffff;
+            text-transform: uppercase;
+            width: 120px;
+            text-align: center;
+        }
+
+        .btn.edit-btn:hover {
+            background-color: #42A5F5;
+        }
+
+        .btn.delete-btn {
+            background-color: #2196F3;
+            color: #ffffff;
+            text-transform: uppercase;
+            width: 120px;
+            text-align: center;
+        }
+
+        .btn.delete-btn:hover {
+            background-color: #1E3A8A;
+        }
+
+        .resume-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 40px;
+        }
+
+        .resume-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .resume-item:hover {
+            transform: translateY(-5px);
+            background-color: #E3F2FD;
+        }
+
+        .resume-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1E3A8A;
+        }
+
+        .button-group a {
+            margin-left: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn.btn-link {
+            text-align: center;
+            margin-top: 30px;
+            color: #1E3A8A;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn.btn-link:hover {
+            color: #1565C0;
+        }
+
+        @media (max-width: 768px) {
+            .resume-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .button-group {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .btn {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Resumes</h1>
+        <a href="{% url 'resume_form' %}" class="btn new-resume">Create New Resume</a>
+        <ul class="resume-list">
+            {% for resume in resumes %}
+                <li class="resume-item">
+                    <span class="resume-name">{{ resume.name }}</span>
+                    <div class="button-group">
+                        <a href="{% url 'view_resume' resume.id %}" class="btn view-btn">View</a>
+                        <a href="{% url 'update_resume' resume.id %}" class="btn edit-btn">Edit</a>
+                        <a href="{% url 'delete_resume' resume.id %}" class="btn delete-btn">Delete</a>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="resume-item" style="text-align: center;">
+                    <span class="resume-name">No resumes found. Add one!</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'home' %}" class="btn btn-link mt-4">Back to Home</a>
+    </div>
+</body>
+</html>
